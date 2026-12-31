@@ -1,6 +1,1 @@
-{
-  "versionCode": 2,
-  "versionName": "1.1",
-  "apkUrl": "https://github.com/Techypastor/talkflow/releases/download/v1.1.0/TalkFlow-v1.1.apk",
-  "notes": "TalkFlow v1.1: exact mockup blue/white production app. Mockup gradient logo icon/header, glowing bubble mic, blue plus (white symbol light, black symbol dark), no plus inside note with more text headroom and Dictate remaining, exact text-tools bar size/position. TinyASR built in. Moonshine/Whisper/Parakeet packs pending hosting."
-}
+{"apkUrl": "https://github.com/Techypastor/talkflow/releases/download/v1.3.0/TalkFlow-v1.3.apk", "notes": "TalkFlow v1.3: import from any notes app — ZIP of Markdown/text, single .md/.txt, or JSON, no TalkFlow backup needed; folders and dates preserved. Google Drive is now cloud sign-in (Connect Google Drive), not a local folder pick; one-time Google Cloud OAuth registration still required before sign-in opens. TinyASR built in; Moonshine/Whisper/Parakeet packs pending hosting.", "versionCode": 4, "versionName": "1.3"}
