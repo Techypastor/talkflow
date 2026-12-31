@@ -39,7 +39,7 @@ It joins four things in one app:
 - Bottom tabs: **Home · Dictionary · Style · Snippets · Export/Import**.
 - Home top tabs: **TalkScript · Notebook · Search**.
 - **TalkScript** = every dictation, in order, with title, app it was spoken in, and time.
-- **Notebook** = infinite folders and notes nesting, breadcrumbs (path) at top.
+- **Notebook** = infinite folders and notes nesting, clean navigation: back arrow plus the current folder name only — no breadcrumbs.
 - **Search** = notes, folders and transcripts, showing full folder path.
 - Swipe cards on Home: words spoken · speaking streak · words per minute (WPM) · Unlimited.
 - Gold **+** button opens the central **Create** box: New note · New folder · Voice note · Import audio · Cancel. Inside a folder it says "Create in [folder name]".
@@ -93,9 +93,56 @@ One app. Engines are **optional packs**. Only one engine runs per dictation (sav
 
 ### Themes and navigation
 - Two themes only: **Light** and **Dark**, **System default** (follows phone).
-- Back arrow top-left on every sub-screen, breadcrumbs, and phone Back / edge-swipe work.
+- Back arrow top-left on every sub-screen and phone Back / edge-swipe work. No breadcrumbs — clean screens, current title only.
+- A text note fills the whole screen between the top navigation bar and the persistent bottom tabs.
 - Settings holds everything: Sync & Backup · Speech Engines · Bubble
   (visibility, position, size, opacity) · Style & Punctuation · Import & Export.
+
+## How to Use
+
+### Folder and notes navigation
+1. Open TalkFlow — **Home** is the default screen.
+2. Tap **Notebook** (top tab) to see your folders and notes.
+3. Tap a folder to go inside it. Folders nest infinitely — folder inside folder inside folder.
+4. Tap the gold **+** to create inside the folder you are in: **New note · New folder · Voice note · Import audio**.
+5. Use the **back arrow** (or phone Back / edge-swipe) to step back out. Screens stay clean: current folder or note title only, no breadcrumbs.
+6. Sort with the sort button (Date · Alphabetical · Date created · Date modified) and flip order with the arrow beside it. Search sits on the same toolbar row.
+
+### The three-dot menu (⋮)
+Tap the vertical **⋮** at the right end of the Notebook toolbar:
+
+- **Select** — tick several folders/notes at once, then move them to Trash together.
+- **View** — choose how the list looks:
+  - **List** — compact rows, name only.
+  - **Detailed list** (default) — icon, name, date/time and size/count on each row.
+  - **Grid** — tiles.
+- **Trash** — deleted folders/notes wait here. **Restore** brings them back; **Delete** removes them for good.
+- **Settings** — opens Settings: Sync & Backup · Speech Engines · Bubble · Style & Punctuation · Import & Export · About / How to Use.
+7. **Search** (top tab) finds notes, folders and transcripts everywhere.
+8. Opening a text note fills the screen between the top bar and the bottom tabs, so you write with maximum room.
+
+### Texting by voice (dictation)
+1. In any app (WhatsApp, Gmail, X, Substack…), tap the **Flow bubble** once and speak. Text appears at your cursor.
+2. **Double-tap** the bubble to open TalkFlow straight (on/off option in Settings → Bubble; single-tap dictation works either way).
+3. **Drag** the bubble anywhere; **long-press** for its menu (Open TalkFlow, Dictate, Bubble settings, Snooze).
+4. Every dictation also lands in **TalkScript**, in order, with title, app and time.
+5. Pick a **Style** (Official Email, Casual WhatsApp, Social Chunks, Plain Notes, Sermon Lines). TalkFlow adds intelligent punctuation and correct spelling only — it never corrects your grammar or rewrites your sentences.
+6. Add names to **Dictionary** so they spell right; save repeated text as **Snippets**.
+
+### Markdown
+- Markdown is plain text with simple marks (`#` heading, `**bold**`, `-` list) that any app can open. Your notes are never locked inside TalkFlow.
+- Export one note or the **whole archive** as Markdown (`.md` files mirroring your folder tree), ZIP, or JSON from the **Export/Import** tab.
+- Import a ZIP / Markdown folder / JSON archive and TalkFlow places everything back accurately, keeping folder architecture and Created dates.
+- GitHub sync stores notes as Markdown files, so your backup is readable even without TalkFlow.
+
+### Speech engines
+- **TinyASR** is built in and default: smallest, ~75 languages, works offline.
+- Optional free packs in Settings → Speech Engines: **Moonshine** (live English), **Whisper Small** (broad languages), **Parakeet** (best accuracy, heavy). Download only what you want; one engine runs per dictation.
+- All engines run **on the phone**. No dictation limit, nothing behind a paywall for the owner.
+
+### Settings and About
+- Everything lives in **Settings**: Sync & Backup · Speech Engines · Bubble · Style & Punctuation · Import & Export · About / How to Use.
+- **About TalkFlow** in the app explains the app, privacy, engines and licences in simple words. This README is the same guide on GitHub.
 
 ## Privacy in one line
 Voice is processed **on the phone**. No TalkFlow account. No TalkFlow server.
@@ -106,6 +153,9 @@ Sync goes only to **your** Drive and **your** GitHub, only if you connect them.
 - `SCHEMATICS.md` — diagrams: app map, dictation flow, sync flow, update flow, paywall flow.
 - `UPDATES-DISTRIBUTION-PAYWALL.md` — how updates work outside Play Store, APKPure/APKMirror/Uptodown/F-Droid, and paywall design.
 
-## Owner
-Gabriel Aroboinonsen — Techypastor. TalkFlow name and branding are his.
+## About
+TalkFlow is built for one job: speak anywhere, get clean text, and keep every word
+organised in your own notebook — offline, unlimited, on your phone.
+
+Owner: Gabriel Aroboinonsen — Techypastor. TalkFlow name and branding are his.
 Speech engines keep their own licences (see breakdown); no engine maker endorses TalkFlow.
