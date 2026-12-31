@@ -138,3 +138,19 @@ Welcome ──► 1. Microphone [Allow]
           ──► 4. Optional: Connect Drive / GitHub (skip allowed)
           ──► Home. Bubble appears when keyboard opens.
 ```
+
+
+---
+
+## Production reality v1.0 (31 Dec 2026)
+
+TalkFlow v1.0 APK is built (native, `com.techypastor.talkflow`, versionCode 1).
+Dictate matches the final mockup exactly: 40px mic under gold +, outside note =
+new dated "Dictation — date·time" note in current folder, inside note = same
+note at cursor; Moonshine live + Stop & keep (pack pending); TinyASR/Whisper/
+Parakeet record-first + Finish & transcribe; cancel keeps nothing; external
+bubble keyboard-only. TinyASR bundled/working; Moonshine/Whisper/Parakeet packs
+pending hosting/integration. GitHub Authorize device flow built, needs one-time
+OAuth App Client ID; Advanced token fallback works. Updates via GitHub Releases
++ `update.json`; no Play Store; Play Protect sideload warning is normal.
+Full evidence: `PRODUCTION-REPORT-v1.md`.

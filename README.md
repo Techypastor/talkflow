@@ -2,7 +2,7 @@
 
 **Talk. It types. Your voice stays on your phone.**
 
-TalkFlow is a planned native Android app by **Gabriel Aroboinonsen (Techypastor)**.
+TalkFlow is a native Android app by **Gabriel Aroboinonsen (Techypastor)**.
 It joins four things in one app:
 
 1. **Dictation in any app** — a movable Flow bubble (mic icon) that types where your cursor is.
@@ -10,11 +10,11 @@ It joins four things in one app:
 3. **Speech engines you can choose** — small and fast, or bigger and more accurate.
 4. **Your own backup** — autosync to your Google Drive and your GitHub. No TalkFlow server.
 
-> Status (31 Dec 2026): TalkFlow is at **mockup stage** (interactive Space preview).
-> The working production app today is its sister app **Glaz Flow v2.0**
-> (package `com.techypastor.glaz`, TinyASR engine, bubble, notes, Drive + GitHub sync).
-> TalkFlow production will be a **native Android app**, not a web wrap.
-> The mockup is only a preview you tap through in a browser.
+> Status (31 Dec 2026): **TalkFlow v1.0 production APK is built** (native Android,
+> not a web wrap). Package `com.techypastor.talkflow`, versionCode 1, installs
+> beside its sister app **Glaz Flow v2.0** (`com.techypastor.glaz`).
+> Distribution is GitHub Releases (no Play Store). See `PRODUCTION-REPORT-v1.md`
+> for what is truly working, honest gaps, setup steps and the phone test checklist.
 
 ## Simple words first (industry terms explained)
 
@@ -54,7 +54,15 @@ It joins four things in one app:
 - **Edited** date/time shows separately and updates when you edit.
 - Sort by: Alphabetical · Date modified · Date created.
 
-### Flow bubble
+### Dictate (inside TalkFlow)
+- Gold **+** (40px) with the **Dictate mic (40px) directly under it**, persistent on all screens.
+- **Outside a note:** tap Dictate → brand-new dated **"Dictation — date·time"** note in the current folder.
+- **Inside a note:** Dictate goes into that **same note** at the cursor. No new note.
+- **Moonshine Streaming:** live words as you speak, **Stop & keep text** (pack pending in v1.0, see Engines).
+- **TinyASR / Whisper / Parakeet:** record first (note untouched, Recording timer), then **Finish & transcribe**.
+- **Cancel keeps nothing:** new-note cancel removes the empty note; inside-note cancel leaves the note unchanged.
+
+### Flow bubble (over other apps, keyboard-only)
 - Mic icon bubble floats over other apps. **Drag it anywhere**; position is remembered.
 - Size from normal down to an **18px dot**; mic icon shrinks in exact proportion.
 - Opacity (see-through) slider 20–100%.
@@ -137,7 +145,7 @@ Tap the vertical **⋮** at the right end of the Notebook toolbar:
 
 ### Speech engines
 - **TinyASR** is built in and default: smallest, ~75 languages, works offline.
-- Optional free packs in Settings → Speech Engines: **Moonshine** (live English), **Whisper Small** (broad languages), **Parakeet** (best accuracy, heavy). Download only what you want; one engine runs per dictation.
+- Optional packs in Settings → Speech Engines: **Moonshine** (live English), **Whisper Small** (broad languages), **Parakeet** (best accuracy, heavy). **Honest v1.0 status: those three packs are not bundled/downloadable yet** (hosting/integration pending); the Engines screen and routing are built, dictation falls back to TinyASR and says so. One engine runs per dictation.
 - All engines run **on the phone**. No dictation limit, nothing behind a paywall for the owner.
 
 ### Settings and About
@@ -152,6 +160,8 @@ Sync goes only to **your** Drive and **your** GitHub, only if you connect them.
 - `DEVELOPER-BREAKDOWN.md` — full technical breakdown: language, tools, permissions, data, security.
 - `SCHEMATICS.md` — diagrams: app map, dictation flow, sync flow, update flow, paywall flow.
 - `UPDATES-DISTRIBUTION-PAYWALL.md` — how updates work outside Play Store, APKPure/APKMirror/Uptodown/F-Droid, and paywall design.
+- `PRODUCTION-REPORT-v1.md` — v1.0 build evidence, honest gaps, setup steps, Galaxy A52 test checklist.
+- `update.json` — update-checker file published with each GitHub release.
 
 ## About
 TalkFlow is built for one job: speak anywhere, get clean text, and keep every word

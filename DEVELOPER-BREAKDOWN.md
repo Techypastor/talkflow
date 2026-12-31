@@ -1,7 +1,7 @@
 # TalkFlow — Developer Breakdown
 
 Simple communication, industry terms explained. Written 31 Dec 2026.
-Status: **mockup approved direction; production not yet built.**
+Status: **v1.0 production built 31 Dec 2026** (`com.techypastor.talkflow`, versionCode 1). See PRODUCTION-REPORT-v1.md.
 Sister production app: Glaz Flow v2.0 (`com.techypastor.glaz`).
 
 ---
@@ -37,7 +37,7 @@ No paid APIs. No cloud speech. No TalkFlow server to pay for.
 ## 3. App identity
 
 - App name: **TalkFlow**
-- Package name (permanent ID): to confirm at production, e.g. `com.techypastor.talkflow`.
+- Package name (permanent ID): **`com.techypastor.talkflow`** (locked in v1.0).
   **Warning:** package name can never change after users install.
   New package = new app, old notes do not update across.
 - versionName: what users see, e.g. `1.0`, `1.1`, `2.0`.
@@ -179,3 +179,23 @@ background noise, long dictation, low battery, small RAM phone.
 - Some apps refuse Accessibility insert → clipboard + history fallback.
 - Keyboard detection varies by keyboard/app → focused text field is fallback.
 - Big engine packs need storage, RAM, battery. Always warn with size first.
+
+
+---
+
+## Production reality v1.0 (31 Dec 2026)
+
+- Built from the Glaz Flow Java base, new package, reusing TinyASR native
+  libs/models, Store, VoiceEngine, Exporter, SyncEngine, FlowText/History.
+  New: TalkFlow shell (Home/TalkScript/Notebook/Search, bottom tabs, drawer),
+  exact Dictate behaviour, voice-note player, Trash, Engines screen,
+  Bubble settings, Help/Licences, update checker, GitHub device-flow code.
+- TinyASR bundled/working. Moonshine/Whisper/Parakeet: pack architecture
+  only in v1.0, not bundled/downloadable, app says so and falls back.
+- GitHub Authorize: device-flow code built; needs one-time OAuth App
+  Client ID registration (`SyncEngine.GITHUB_CLIENT_ID`). Advanced token
+  fallback works today. Never ship a client secret.
+- Signing: same workspace key as Glaz Flow, v2+v3 verified, zipalign OK,
+  universal ABIs, minSdk 26, targetSdk 34. Back the key up.
+- Not tested on a physical phone in the build environment; Galaxy A52
+  checklist in PRODUCTION-REPORT-v1.md.
