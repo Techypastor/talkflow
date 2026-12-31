@@ -1,6 +1,6 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0",
-  "apkUrl": "https://github.com/Techypastor/talkflow/releases/download/v1.0.0/TalkFlow-v1.apk",
-  "notes": "TalkFlow v1.0: native Android, TinyASR built in, Dictate under gold +, keyboard-only bubble, Drive + GitHub autosync. Moonshine/Whisper/Parakeet packs pending hosting."
+  "versionCode": 2,
+  "versionName": "1.1",
+  "apkUrl": "https://github.com/Techypastor/talkflow/releases/download/v1.1.0/TalkFlow-v1.1.apk",
+  "notes": "TalkFlow v1.1: exact mockup blue/white production app. Mockup gradient logo icon/header, glowing bubble mic, blue plus (white symbol light, black symbol dark), no plus inside note with more text headroom and Dictate remaining, exact text-tools bar size/position. TinyASR built in. Moonshine/Whisper/Parakeet packs pending hosting."
 }
