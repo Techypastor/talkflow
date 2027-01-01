@@ -179,3 +179,6 @@ See PRODUCTION-REPORT-v1.2.md. Heading tools are one H dropdown with H1-H6 choic
 
 ## v1.4 import + account update
 See PRODUCTION-REPORT-v1.4.md and AUTH-REGISTRATION.md. ZIP root folder is stripped on import, imported folders show at Notebook top level, Settings shows a proper Google/GitHub Account card.
+
+## v1.5 notebook-only-your-content update
+See PRODUCTION-REPORT-v1.5.md. Imported ZIP folders populate as the only Notebook content: seeded/sample folders and notes are removed and no longer created; imported/self-created content is preserved. Folder icons are blue, not gold.
