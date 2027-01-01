@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TalkFlow — Live Web Review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#111c33;border-bottom:1px solid #24365e}
+header b{font-size:20px}.badge{background:#2563eb;border-radius:999px;padding:2px 10px;font-size:12px}
+main{display:grid;grid-template-columns:250px 1fr;height:calc(100vh - 53px)}
+aside{border-right:1px solid #24365e;padding:12px;overflow:auto;background:#0b1426}
+aside h3{margin:8px 0;color:#93c5fd;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.item{padding:9px 10px;border-radius:8px;cursor:pointer}.item:hover,.item.on{background:#1e3a8a}
+button{background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:7px 10px;cursor:pointer}
+button:hover{background:#2563eb}
+section{display:flex;flex-direction:column;min-width:0}
+.bar{display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:#111c33;border-bottom:1px solid #24365e;align-items:center}
+.bar input[type=color]{width:34px;height:32px;border:0;background:none}
+.wrap{position:relative;flex:1;overflow:hidden;background:#f8f7f4}
+#ed{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-behavior:auto;padding:22px 34px 60px 22px;outline:none;color:#1c1917;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.38}
+#ed h1{font-family:system-ui;font-size:22px}#ed p{margin:0 0 14px}#ed img{max-width:100%;border-radius:10px}
+#slider{position:absolute;right:4px;top:0;width:8px;border-radius:99px;background:#2563eb;opacity:0;transition:opacity .25s;cursor:grab;touch-action:none}
+#slider.show{opacity:.85}
+.note{font-size:12px;color:#94a3b8;padding:6px 16px;background:#0b1426}
+@media(max-width:700px){main{grid-template-columns:1fr}aside{display:none}}
+</style></head><body>
+<header><b>TalkFlow</b><span class="badge">Live web review v2.5</span><span style="color:#94a3b8;font-size:13px">Test adjustments here — no download needed</span></header>
+<main>
+<aside><h3>Folders</h3><div class="item">📁 Prayers</div><div class="item">📁 Sermons</div><div class="item">📁 Notebook</div>
+<h3>Notes</h3><div id="notes"></div><button id="new">+ New note</button></aside>
+<section>
+<div class="bar">
+<button data-c="bold"><b>B</b></button><button data-c="italic"><i>I</i></button><button data-c="underline"><u>U</u></button>
+<button id="smaller">A−</button><button id="bigger">A+</button><input type="color" id="color" title="Font colour">
+<button id="pic">🖼 Picture</button><button id="link">🔗 Link</button>
+<button id="undo">↩ Undo</button><button id="redo">↪ Redo</button>
+<input type="file" id="file" accept="image/*" hidden>
+</div>
+<div class="wrap"><div id="ed" contenteditable="true"></div><div id="slider"></div></div>
+<div class="note">Formatting shows directly on the text — no markdown codes. Scroll fast; drag the blue slider on the right. Undo/redo step one change at a time.</div>
+</section></main>
+<script>
+const ed=document.getElementById('ed'),slider=document.getElementById('slider');
+let notes=JSON.parse(localStorage.getItem('tf-notes')||'null')||[
+ {t:'29th December 2026',h:'<h1>29th December 2026</h1><p>Father, we thank You for watching over every pastor, worker, and member of this church, resulting in protection and preservation.</p><p>-- Ps 121:7-8</p><p><i>The Lord shall preserve thee from all evil: he shall preserve thy going out and thy coming in for evermore.</i></p><p><b><i>PRAYER 4 (12:31AM - 12:38AM, 7MINS)</i></b></p><p>Father, we thank You for the healings and divine turnarounds recorded among our members this past week.</p>'+('<p>Select any text and tap B, I, U, A+ or the colour — it changes right here, with no codes around it.</p>').repeat(6)},
+ {t:'Welcome to TalkFlow',h:'<h1>Welcome to TalkFlow</h1><p>Dictate, write, organise in folders. This web mirror lets you review adjustments before downloading the production app.</p>'}];
+let cur=0,undoStack=[],redoStack=[],timer=null;
+function renderNotes(){document.getElementById('notes').innerHTML=notes.map((n,i)=>`<div class="item ${i==cur?'on':''}" onclick="openNote(${i})">📝 ${n.t}</div>`).join('')}
+function save(){notes[cur].h=ed.innerHTML;localStorage.setItem('tf-notes',JSON.stringify(notes))}
+function openNote(i){save();cur=i;ed.innerHTML=notes[i].h;undoStack=[];redoStack=[];renderNotes();updSlider()}
+window.openNote=openNote;
+ed.innerHTML=notes[0].h;renderNotes();
+function snap(){undoStack.push(ed.innerHTML);if(undoStack.length>100)undoStack.shift();redoStack=[]}
+ed.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{snap();save()},600)});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{snap();document.execCommand(b.dataset.c);save()});
+let size=17;
+document.getElementById('bigger').onclick=()=>{snap();size=Math.min(36,size+2);applySize()};
+document.getElementById('smaller').onclick=()=>{snap();size=Math.max(12,size-2);applySize()};
+function applySize(){const s=getSelection();if(s&&!s.isCollapsed){document.execCommand('fontSize',false,'7');ed.querySelectorAll('font[size="7"]').forEach(f=>{f.removeAttribute('size');f.style.fontSize=size+'px'})}else ed.style.fontSize=size+'px';save()}
+document.getElementById('color').oninput=e=>{snap();document.execCommand('foreColor',false,e.target.value);save()};
+document.getElementById('link').onclick=()=>{const u=prompt('Link address');if(u){snap();document.execCommand('createLink',false,u);save()}};
+const file=document.getElementById('file');
+document.getElementById('pic').onclick=()=>file.click();
+file.onchange=()=>{const f=file.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{snap();document.execCommand('insertImage',false,r.result);save()};r.readAsDataURL(f)};
+document.getElementById('undo').onclick=()=>{if(undoStack.length){redoStack.push(ed.innerHTML);ed.innerHTML=undoStack.pop();save()}};
+document.getElementById('redo').onclick=()=>{if(redoStack.length){undoStack.push(ed.innerHTML);ed.innerHTML=redoStack.pop();save()}};
+document.getElementById('new').onclick=()=>{notes.unshift({t:'Untitled note',h:'<h1>Untitled note</h1><p>Start writing…</p>'});cur=0;ed.innerHTML=notes[0].h;renderNotes();save()};
+let hideT;
+function updSlider(){const h=ed.clientHeight,sh=ed.scrollHeight;if(sh<=h){slider.style.display='none';return}slider.style.display='block';const th=Math.max(36,h*h/sh);slider.style.height=th+'px';slider.style.top=(ed.scrollTop/(sh-h)*(h-th))+'px'}
+ed.addEventListener('scroll',()=>{updSlider();slider.classList.add('show');clearTimeout(hideT);hideT=setTimeout(()=>slider.classList.remove('show'),900)},{passive:true});
+let drag=null;
+slider.addEventListener('pointerdown',e=>{drag={y:e.clientY,top:ed.scrollTop};slider.setPointerCapture(e.pointerId);slider.classList.add('show')});
+slider.addEventListener('pointermove',e=>{if(!drag)return;const ratio=(ed.scrollHeight-ed.clientHeight)/Math.max(1,ed.clientHeight-slider.offsetHeight);ed.scrollTop=drag.top+(e.clientY-drag.y)*ratio});
+slider.addEventListener('pointerup',()=>{drag=null;hideT=setTimeout(()=>slider.classList.remove('show'),900)});
+addEventListener('resize',updSlider);updSlider();
+</script></body></html>
