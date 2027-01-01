@@ -169,3 +169,13 @@ organised in your own notebook — offline, unlimited, on your phone.
 
 Owner: Gabriel Aroboinonsen — Techypastor. TalkFlow name and branding are his.
 Speech engines keep their own licences (see breakdown); no engine maker endorses TalkFlow.
+
+
+## v1.1 exact-mockup production update
+See PRODUCTION-REPORT-v1.1.md. Production app only; Space remains mockup/reference.
+
+## v1.2 heading dropdown update
+See PRODUCTION-REPORT-v1.2.md. Heading tools are one H dropdown with H1-H6 choices, not six separate buttons. Production app only; Space remains mockup/reference.
+
+## v1.4 import + account update
+See PRODUCTION-REPORT-v1.4.md and AUTH-REGISTRATION.md. ZIP root folder is stripped on import, imported folders show at Notebook top level, Settings shows a proper Google/GitHub Account card.
