@@ -1,0 +1,7 @@
+title: TalkFlow
+description: Speak anywhere. Keep every word.
+lang: en
+markdown: kramdown
+permalink: pretty
+exclude:
+  - README.md
