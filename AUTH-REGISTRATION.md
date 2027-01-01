@@ -18,6 +18,9 @@ App facts (verified from the build/signing key):
 
 ## A. GitHub OAuth App (Device Flow) — account Techypastor
 
+**DONE 1 Jan 2027.** Client ID `Ov23liGU7TggVdHtjYnl` inserted in
+`SyncEngine.GITHUB_CLIENT_ID`, shipped in TalkFlow v1.6. No secret created/shipped.
+
 1. Sign in to GitHub as **Techypastor** (verify the account shown before
    acting; do not assume a saved login is the right one).
 2. Settings → Developer settings → OAuth Apps → **New OAuth App**
@@ -39,6 +42,8 @@ code shown/copied → github.com/login/device → approve → app finishes
 connecting and creates/selects private `talkflow-backup`.
 
 ## B. Google Cloud OAuth (Android) — Gabriel's Google account
+
+**PENDING Gabriel's account choice** (which Google account to register under).
 
 Use the Google account Gabriel names for TalkFlow (he has several;
 confirm which one before registering — do not assume). Developer

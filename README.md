@@ -182,3 +182,6 @@ See PRODUCTION-REPORT-v1.4.md and AUTH-REGISTRATION.md. ZIP root folder is strip
 
 ## v1.5 notebook-only-your-content update
 See PRODUCTION-REPORT-v1.5.md. Imported ZIP folders populate as the only Notebook content: seeded/sample folders and notes are removed and no longer created; imported/self-created content is preserved. Folder icons are blue, not gold.
+
+## v1.6 GitHub Authorize update
+See PRODUCTION-REPORT-v1.6.md. GitHub OAuth App "TalkFlow" registered with Device Flow; public Client ID inserted in the app, so Connect GitHub — Authorize works with a one-time code, no token pasting. Google Drive proper sign-in registration pending Gabriel's account choice.
